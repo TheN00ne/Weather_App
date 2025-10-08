@@ -34,8 +34,9 @@ const App: React.FC = () => {
     return <p>Немає даних</p>;
   }
 
-  const currentHourInWeek = () => {
-    const date = new Date();
+  const date = new Date();
+
+  const currentHourInWeek = (): number => {
     let currentDay = date.getDay();
     let currentHour = date.getHours();
 
@@ -48,6 +49,34 @@ const App: React.FC = () => {
     return currentDay * 24 + currentHour;
   };
 
+  const getDayHours = (day: number): number[] => {
+    const firstHour: number = day * 24;
+    const lastHour: number = (day + 1) * 24 - 1;
+    const hoursArr: number[] = [];
+    for (let i = firstHour; i <= lastHour; i++) {
+      hoursArr.push(i);
+    }
+    return hoursArr;
+  };
+
+  const getDay = (): string => {
+    return date.getDay() == 0
+      ? "Sunday"
+      : date.getDay() == 1
+      ? "Monday"
+      : date.getDay() == 2
+      ? "Tuesday"
+      : date.getDay() == 3
+      ? "Wednesday"
+      : date.getDay() == 4
+      ? "Thursday"
+      : date.getDay() == 5
+      ? "Friday"
+      : date.getDay() == 6
+      ? "Saturday"
+      : "";
+  };
+
   return (
     <div>
       <div>
@@ -57,6 +86,20 @@ const App: React.FC = () => {
       <div>Wind speed: {data.current_weather.windspeed} km/h</div>
       <div>Rain: {data.hourly.rain[currentHourInWeek()]} mm</div>
       <div>Snowfall: {data.hourly.snowfall[currentHourInWeek()]} cm</div>
+      <hr />
+      <div>
+        <div>
+          <h2>{getDay()}</h2>
+          {getDayHours(date.getDay()).map((hour) => (
+            <div>
+              <span>{hour % 24} </span>
+              <span>{data.hourly.temperature_2m[hour]}°C </span>
+              <span>{data.hourly.rain[hour]}mm </span>
+              <span>{data.hourly.snowfall[hour]}cm </span>
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   );
 };
