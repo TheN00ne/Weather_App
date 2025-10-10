@@ -39,7 +39,7 @@ module.exports = {
         },
       },
       {
-        test: /\.(png|jpg|svg)$/,
+        test: /\.(png|jpg|svg|webp)$/,
         type: "asset/resource",
       },
       {
@@ -54,7 +54,7 @@ module.exports = {
   },
   devServer: {
     port: 8000,
-    hot: true,
+    // hot: true,
     compress: true,
     static: {
       directory: path.join(__dirname, "dist"),

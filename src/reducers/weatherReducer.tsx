@@ -1,6 +1,6 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 
-interface IinitialState {
+export interface IinitialState {
   loading: boolean;
   error: null | undefined | string;
   data: any;
@@ -27,11 +27,7 @@ export const getFetchWeather = createAsyncThunk(
 const weatherReducer = createSlice({
   name: "weatherReducer",
   initialState: initialState,
-  reducers: {
-    getWeather: (state, action) => {
-      state = action.payload;
-    },
-  },
+  reducers: {},
   extraReducers: (builder) => {
     builder
       .addCase(getFetchWeather.pending, (state) => {
@@ -51,4 +47,3 @@ const weatherReducer = createSlice({
 });
 
 export default weatherReducer.reducer;
-export const { getWeather } = weatherReducer.actions;
