@@ -21,19 +21,30 @@ body {
 }
 
 .day {
-  background-image: url("../images//dayImg.webp");
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  background-image: url("../images//dayImg.jpg");
+  padding: 10px;
   background-size: cover;
-  background-position: center;
+  background-position: bottom;
+  height: 250px;
 }
 
 .night {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
   background-image: url("../images//nightImg.jpg");
+  padding: 10px;
+  background-size: cover;
+  background-position: center;
+  height: 250px;
 }
 
 .weatherParams {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   justify-items: center;
+  align-content: end;
 }
 
 .weatherParam {

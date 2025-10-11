@@ -47,18 +47,9 @@ export const TodayWeatherInfo: React.FC<{ dayName: string }> = ({
     }
 
     return (
-      <div
-        className={
-          data.current_weather.isDay == 1
-            ? "day weatherDay"
-            : "night weatherDay"
-        }
-      >
-        <h2>{dayName}</h2>
-        <div>
-          <p>
-            {data.current_weather.isDay == 1 ? "Now is day" : "Now is night"}
-          </p>
+      <div className="weatherDay">
+        <div className={data.current_weather.isDay == 1 ? "day" : "night"}>
+          <h2>{dayName}</h2>
           <div className="weatherParams">
             <div className="weatherParam">
               Temperature: {data.current_weather.temperature}°C

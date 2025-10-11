@@ -54,7 +54,7 @@ module.exports = {
   },
   devServer: {
     port: 8000,
-    // hot: true,
+    hot: false,
     compress: true,
     static: {
       directory: path.join(__dirname, "dist"),
